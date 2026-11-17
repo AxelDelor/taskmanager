@@ -1,10 +1,9 @@
 package com.ad.taskmanager.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -13,6 +12,7 @@ import java.time.LocalDate;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
 public class Task {
 
     @Id
@@ -20,15 +20,24 @@ public class Task {
     private Long id;
 
     @Column(nullable = false)
-    @Size(min= 3, max = 100)
+    @Size(min = 3, max = 100)
+    @NotBlank
+    @Setter
     private String title;
 
-    @Column
+    @Setter
     private String description;
 
-    @Column
-    private Status status;
+    @Setter
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private Status status = Status.TODO;
 
-    @Column
     private LocalDate creationDate;
+
+    @PrePersist
+    public void prePersist() {
+        creationDate = LocalDate.now();
+    }
 }
