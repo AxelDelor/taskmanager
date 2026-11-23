@@ -1,7 +1,9 @@
 package com.ad.taskmanager.service;
 
+import com.ad.taskmanager.dto.StatusRequest;
 import com.ad.taskmanager.dto.TaskRequest;
 import com.ad.taskmanager.dto.TaskResponse;
+import com.ad.taskmanager.exception.TaskNotFoundException;
 import com.ad.taskmanager.model.Task;
 import com.ad.taskmanager.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +33,14 @@ public class TaskService {
         return taskToResponse(taskRepository.save(task));
     }
 
+    @Transactional
+    public TaskResponse updateStatus(Long taskId, StatusRequest request) {
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException(taskId));
+        task.setStatus(request.status());
+        return taskToResponse(task);
+    }
+
     // Private
 
     private TaskResponse taskToResponse(Task task) {
@@ -40,4 +50,5 @@ public class TaskService {
     private Task requestToTask(TaskRequest taskRequest) {
         return Task.builder().title(taskRequest.title()).description(taskRequest.description()).build();
     }
+
 }

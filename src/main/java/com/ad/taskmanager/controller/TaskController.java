@@ -1,5 +1,6 @@
 package com.ad.taskmanager.controller;
 
+import com.ad.taskmanager.dto.StatusRequest;
 import com.ad.taskmanager.dto.TaskRequest;
 import com.ad.taskmanager.dto.TaskResponse;
 import com.ad.taskmanager.service.TaskService;
@@ -27,4 +28,10 @@ public class TaskController {
     public ResponseEntity<TaskResponse> createTask(@Valid @RequestBody TaskRequest taskRequest) {
         return ResponseEntity.status(HttpStatus.CREATED).body(taskService.addTask(taskRequest));
     }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<TaskResponse> updateStatus(@PathVariable Long id, @Valid @RequestBody StatusRequest request) {
+        return ResponseEntity.ok(taskService.updateStatus(id, request));
+    }
+
 }
