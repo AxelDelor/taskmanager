@@ -21,7 +21,7 @@ public class TaskService {
 
     @Transactional(readOnly = true)
     public List<TaskResponse> getTasks() {
-        return taskRepository.findAll(Sort.by(Sort.Direction.DESC, "id"))
+        return taskRepository.findAll(Sort.by(Sort.Direction.ASC, "id"))
                 .stream()
                 .map(this::taskToResponse)
                 .toList();
